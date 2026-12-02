@@ -47,7 +47,7 @@
 - **Mitigation:** Snap text locations to deterministic `PyMuPDF` `[x0, y0, x1, y1]` rectangles whenever text exists in the PDF layer, fall back to VLM region detection for pure graphics/empty barcode zones, and require every finding to quote exact extracted strings + allow `Accept / Edit / Reject` by the human reviewer.
 
 ### PROB-006: API Key & Model Selection for Backend Prototype
-- **Status:** `OPEN`
+- **Status:** `MITIGATED`
 - **Category:** Configuration
-- **Description:** Backend agent pipeline will need an LLM/Multimodal API key (e.g., `GEMINI_API_KEY` or OpenAI/Anthropic key) configured via `.env` (gitignored).
-- **Resolution Plan:** Ask user which API provider/key they prefer to use for the prototype runtime.
+- **Description:** Backend agent pipeline requires an LLM/Multimodal API key configured via `.env` (gitignored).
+- **Resolution:** User confirmed **Google Gemini API** (`google-genai` SDK) with model configurable via `GEMINI_MODEL` in `.env` (user providing API key before coding starts).

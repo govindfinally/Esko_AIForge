@@ -14,8 +14,8 @@
 - [ ] **Team Check (User):** Confirm team registration on HackerEarth has **3–5 NIT Rourkela final-year members** before registration closes Dec 3.
 - [x] **Sample Files Acquisition & Domain Study:** Downloaded & inspected `DancingFish_Granola_Berry_US_Carton.pdf` and `US_Content_Sheet.xlsx` in `data/samples/`.
 - [x] **Stage A — Problem & Domain Deep-Dive:** Mapped explicit changes, cascading rules, PDF layer/vision traps, conflicts, and locked elements (`docs/PROBLEM_DEEP_DIVE.md`).
-- [-] **Stage B — High-Level Design (HLD):** Drafted `docs/HLD.md` — awaiting user review & sign-off.
-- [ ] **Stage C — Low-Level Design (LLD):** Finalize JSON schemas, API contracts, database/state models, prompt contracts, PDF coordinate mapping math, and UI component state machines (`docs/LLD.md`).
+- [x] **Stage B — High-Level Design (HLD):** Approved by user (`docs/HLD.md` — FastAPI + React/Vite + PyMuPDF + openpyxl + Gemini Multimodal).
+- [-] **Stage C — Low-Level Design (LLD):** Drafted `docs/LLD.md` (Pydantic schemas, FastAPI routes, coordinate math, Domino Graph, 3-call Gemini budget, UI state machine) — awaiting user sign-off.
 - [ ] **Explicit User Sign-Off to Start Coding.**
 
 ---

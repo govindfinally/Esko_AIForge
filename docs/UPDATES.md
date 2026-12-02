@@ -47,3 +47,12 @@
 - **User Decisions Locked:** 3 Inputs (PDF + Email + Optional XLSX), Live Split-Screen Workbench UI, Separate FastAPI backend + React/Vite frontend.
 - **Files Created / Updated:** `docs/PROBLEM_DEEP_DIVE.md`, `docs/HLD.md`, `CHECKLIST.md`, `PROBLEMS.md`, `UPDATES.md`, `ai_logs/2026-12-01_session-02_sample-inspection-and-hld.md`.
 - **Next Action:** Review `docs/HLD.md` with user and get sign-off to proceed to Stage C (`docs/LLD.md`).
+
+---
+
+## [2026-12-02 13:50 IST] — Update #005: HLD Approved & Stage C (LLD) Drafted
+
+- **User Decisions:** Approved `docs/HLD.md` (stage-by-stage flow & tech stack) and confirmed Google Gemini API (`google-genai` SDK).
+- **Deliverable Created:** `docs/LLD.md` — full module tree, Pydantic v2 data contracts, 8 FastAPI REST endpoints, normalized `0..1000` PDF-to-SVG coordinate math, hidden-layer/CAD filtering, deterministic Domino Graph & math/spec validators, 3-call Gemini API budget, and React bidirectional canvas-table state machine.
+- **Files Updated:** `docs/LLD.md`, `CHECKLIST.md`, `docs/PROBLEMS.md`, `docs/UPDATES.md`, `ai_logs/2026-12-02_session-03_lld-design.md`.
+- **Next Action:** Present LLD walkthrough to user for final sign-off before Phase 1 coding begins.
