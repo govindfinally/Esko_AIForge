@@ -56,3 +56,51 @@
 - **Deliverable Created:** `docs/LLD.md` — full module tree, Pydantic v2 data contracts, 8 FastAPI REST endpoints, normalized `0..1000` PDF-to-SVG coordinate math, hidden-layer/CAD filtering, deterministic Domino Graph & math/spec validators, 3-call Gemini API budget, and React bidirectional canvas-table state machine.
 - **Files Updated:** `docs/LLD.md`, `CHECKLIST.md`, `docs/PROBLEMS.md`, `docs/UPDATES.md`, `ai_logs/2026-12-02_session-03_lld-design.md`.
 - **Next Action:** Present LLD walkthrough to user for final sign-off before Phase 1 coding begins.
+
+---
+
+## [2026-12-02 19:26 IST] — Update #006: Backend Core Foundation (Config, Settings, Logging & SSE Resilience)
+
+- **Files Created:**
+  - `backend/core/settings.py` (Pydantic `BaseSettings` for `.env`, Gemini config, LLM & SSE timeouts/retries)
+  - `backend/core/config.py` (canonical workspace/sample/log paths + directory bootstrapper)
+  - `backend/core/logger.py` (structured rotating file logs: `logs/app.log`, `logs/error.log`, `logs/ai_calls.log` + console + `session_id` context binding)
+  - `backend/core/resilience.py` (`run_with_timeout_and_retry` for internet/429/503 failures + `guarded_sse_stream` with heartbeat pings, idle timeout, and max session timeout)
+  - `backend/requirements.txt`, `backend/.env.example`, `.gitignore`
+- **Next Action:** Answer user's `google-genai` chat + CV/BERT/ViT/DiT questions and await confirmation to build Phase 1 (`ingestion/` + `schemas.py`).
+
+---
+
+## [2026-12-02 20:27 IST] — Update #007: Complete FastAPI Backend Built & Deterministically Verified
+
+- **Backend Implemented (100% aligned with `docs/LLD.md`):**
+  - `backend/models/schemas.py` — Pydantic v2 single-source-of-truth contracts
+  - `backend/ingestion/pdf_parser.py` — PyMuPDF vector/OCG/CAD parser + 200 DPI renderer
+  - `backend/ingestion/xlsx_parser.py` — openpyxl content sheet parser
+  - `backend/ingestion/vision_mapper.py` — Gemini Vision Call #1 (lazy-imported SDK)
+  - `backend/reasoning/domino_graph.py` — Deterministic Packaging Domino Graph + math/spec validators
+  - `backend/reasoning/brief_engine.py` — Gemini Brief Compiler Call #2 (exact 6-column table + Q&A + Locked Elements)
+  - `backend/reasoning/live_patcher.py` — Gemini Live Answer Patcher Call #3 + grounded follow-up chat
+  - `backend/state/session_store.py`, `backend/exporters/brief_exporter.py`, `backend/main.py` (REST + resilient SSE streams)
+- **Verified on Real Berry Crunch Sample Files:**
+  - 33 Esko PDF OCG layers detected, `3590×3004` PNG rendered, 94 text elements + 16 CAD guides extracted.
+  - 81 Excel spec fields extracted.
+  - Deterministic Domino Graph caught `8 servings × 85` math conflict and `Honey 1% vs XLSX B26 9%` clash.
+  - Rotating logs verified (`logs/app.log`, `logs/error.log`, `logs/ai_calls.log`).
+- **Next Action:** Drop `GEMINI_API_KEY` into `backend/.env` for live E2E test, and start **Phase 3 (React + Vite Split-Screen Studio UI)** when user gives the go-ahead.
+
+---
+
+## [2026-12-02 22:02 IST] — Update #008: React + Vite Live Split-Screen Workbench Built & Verified
+
+- **Frontend Implemented (`frontend/`):**
+  - `src/api/client.js` — Typed REST + SSE stream consumer (`progress`, `heartbeat`, `complete`, `timeout`, `error`)
+  - `src/components/TopBar.jsx` — 1-click Berry Crunch Sample loader, Re-run Live, New Brief modal trigger, review progress meter, Ask AI toggle, PDF/MD/CSV export
+  - `src/components/UploadModal.jsx` — 3-input upload (PDF + Email + optional XLSX)
+  - `src/components/CartonCanvas.jsx` — Zoom/pan carton dieline with `0..1000` SVG bounding-box pins & bidirectional row/lock sync
+  - `src/components/QuestionsPanel.jsx` — Conflict & Missing-Info Q&A cards with quick-pick options, custom input, and hidden-layer transparency badge
+  - `src/components/RevisionTable.jsx` — Exact 6-column Revision Brief table with inline `Edit`, `Accept`, and `Reject`
+  - `src/components/LockedList.jsx` — "Do Not Change" guardrail cards
+  - `src/components/ChatDrawer.jsx` & `src/components/PrintBriefView.jsx`
+- **Verified:** `npm install` (80 packages, 0 vulnerabilities) + `vite build` passed in `4.22s`.
+- **Next Action:** Run backend (`uvicorn main:app --reload`) + frontend (`npm run dev`) and perform live Gemini E2E verification on the Berry Crunch sample!

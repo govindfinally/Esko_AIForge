@@ -15,50 +15,36 @@
 - [x] **Sample Files Acquisition & Domain Study:** Downloaded & inspected `DancingFish_Granola_Berry_US_Carton.pdf` and `US_Content_Sheet.xlsx` in `data/samples/`.
 - [x] **Stage A — Problem & Domain Deep-Dive:** Mapped explicit changes, cascading rules, PDF layer/vision traps, conflicts, and locked elements (`docs/PROBLEM_DEEP_DIVE.md`).
 - [x] **Stage B — High-Level Design (HLD):** Approved by user (`docs/HLD.md` — FastAPI + React/Vite + PyMuPDF + openpyxl + Gemini Multimodal).
-- [-] **Stage C — Low-Level Design (LLD):** Drafted `docs/LLD.md` (Pydantic schemas, FastAPI routes, coordinate math, Domino Graph, 3-call Gemini budget, UI state machine) — awaiting user sign-off.
-- [ ] **Explicit User Sign-Off to Start Coding.**
+- [x] **Stage C — Low-Level Design (LLD):** Approved by user (`docs/LLD.md`).
+- [x] **Explicit User Sign-Off to Start Coding:** Approved for Backend (2026-12-02).
 
 ---
 
-## Phase 1: Core Artwork & Document Intelligence Engine (Day 1 Evening)
-- [ ] Set up `backend/` Python virtual environment (`fastapi`, `uvicorn`, `pymupdf`, `openpyxl`, `pydantic`, `google-genai` / LLM SDK).
-- [ ] Build **PDF Carton Parser**:
-  - [ ] Extract vector text blocks, `[x0, y0, x1, y1]` bounding boxes, font names, font sizes, and colors.
-  - [ ] Render full dieline PNG + per-region high-DPI crops for visual evidence.
-  - [ ] Run Multimodal Vision pass to map dieline panels (Front PDP, Back, Nutrition, Ingredients, Barcode, Flaps) and outlined/curved graphics.
-- [ ] Build **Spec Sheet Parser** (`openpyxl`) for `US_Content_Sheet.xlsx`.
-- [ ] Verify parser output on the real Berry Crunch carton & save golden ground-truth fixture for fast dev iteration.
-
----
-
-## Phase 2: Agentic Reasoning & Domain Rules Pipeline (Day 2 Morning — Dec 2)
-*(Tailored to chosen track; below reflects Problem 1 primary + shared verification logic)*
-- [ ] **Stage 1 — Request Extractor:** Parse informal email into structured change intents with exact character-level source quotes.
-- [ ] **Stage 2 — Pack Locator & Cascading Dependency Engine:**
-  - [ ] Map explicit edits to exact artwork elements & bounding boxes.
-  - [ ] Detect unmentioned cascading changes (e.g., `480g -> 600g` -> US oz equivalent, Nutrition Facts servings/container, GTIN barcode impact; `honey -> date syrup` -> Nutrition sugars, front/back honey claims/icons, ingredient order).
-- [ ] **Stage 3 — Conflict & Missing-Info Detector:**
-  - [ ] Surface artwork-vs-email and artwork-vs-spec conflicts.
-  - [ ] Generate clear, actionable follow-up questions for missing info (with smart suggested options + custom input).
-- [ ] **Stage 4 — Revision Brief & Guardrail Compiler:**
-  - [ ] Output exact required 6-column table: `Element | Current value on artwork | New value | Location on artwork | Reason for change | Source`.
-  - [ ] Output explicit **"Elements Designer Must NOT Change"** list with locations.
-  - [ ] Support dynamic re-computation when user answers follow-up questions or resolves conflicts.
+## Phase 1 & 2: Backend Ingestion, Reasoning Engine & FastAPI API
+- [x] Set up Python `.venv` & install `backend/requirements.txt` (`fastapi`, `uvicorn`, `PyMuPDF`, `openpyxl`, `Pillow`, `google-genai`, `pydantic-settings`).
+- [x] Build core infra: `settings.py`, `config.py`, rotating `logger.py` (`app.log`, `error.log`, `ai_calls.log`), and timeout/SSE `resilience.py`.
+- [x] Build Pydantic v2 data contracts (`backend/models/schemas.py`).
+- [x] Build **PDF Carton Parser** (`backend/ingestion/pdf_parser.py`) — verified on Berry Crunch: 33 Esko OCG layers, 3590×3004 PNG, 94 text blocks, 16 CAD landmarks.
+- [x] Build **Spec Sheet Parser** (`backend/ingestion/xlsx_parser.py`) — verified: 81 spec fields extracted.
+- [x] Build **Vision Mapper** (`backend/ingestion/vision_mapper.py`) — Gemini Call #1.
+- [x] Build **Domino Graph & Deterministic Validators** (`backend/reasoning/domino_graph.py`) — verified: caught `8 × 85` math conflict & `Honey 1% vs 9%` Excel clash.
+- [x] Build **Brief Compiler** (`backend/reasoning/brief_engine.py`) + **Live Patcher & Chat** (`backend/reasoning/live_patcher.py`) + **Session Store** + **Exporters** + **FastAPI `main.py`** (REST + SSE).
+- [ ] **Live Gemini E2E Verification:** Add `GEMINI_API_KEY` to `backend/.env` and run `POST /api/sessions/sample` end-to-end.
 
 ---
 
 ## Phase 3: Interactive Studio Frontend & UX Polish (Day 2 Afternoon/Night — Dec 2)
-- [ ] Scaffold modern web UI (`frontend/` — React + Vite + Tailwind) with clean packaging-studio aesthetic.
-- [ ] Add **1-Click "Load Esko Sample (Berry Crunch)"** preset + custom PDF/email upload support.
-- [ ] Build **Interactive Artwork Dieline Canvas**:
-  - [ ] Zoom/pan carton viewer with color-coded bounding box overlays.
-  - [ ] Bidirectional sync: clicking a brief row zooms/pulses the box on the artwork; clicking a box highlights the row.
-- [ ] Build **Conflict Resolution & Follow-up Q&A Cards** (shows *why* AI is asking + live updates the brief).
-- [ ] Build **Interactive Revision Brief Table**:
-  - [ ] Exact 6 required columns + confidence/type badge (`Explicit` vs `Cascading`).
-  - [ ] Per-row `Accept` / `Edit` / `Reject` controls + progress bar (`X of Y changes reviewed`).
-  - [ ] Dedicated tab/panel for **Do Not Change (Locked Elements)**.
-- [ ] Build **Agency Handoff Export** (Clean printable PDF brief with cropped visual callouts + CSV/Markdown download).
+- [x] Scaffold modern web UI (`frontend/` — React 19 + Vite 6 + Tailwind v4) with clean packaging-studio aesthetic (`vite build` verified).
+- [x] Add **1-Click "Load Berry Crunch Sample"** preset + custom 3-input PDF/Email/XLSX upload modal + resilient SSE progress stream.
+- [x] Build **Interactive Artwork Dieline Canvas** (`CartonCanvas.jsx`):
+  - [x] Zoom/pan carton viewer with color-coded SVG bounding box overlays (`0..1000` normalized).
+  - [x] Bidirectional sync: clicking a brief row zooms/focuses the box on the artwork; clicking a box selects the row.
+- [x] Build **Conflict Resolution & Follow-up Q&A Cards** (`QuestionsPanel.jsx`) + Grounded Follow-Up AI Chat (`ChatDrawer.jsx`).
+- [x] Build **Interactive Revision Brief Table** (`RevisionTable.jsx`) & **Do Not Change Tab** (`LockedList.jsx`):
+  - [x] Exact 6 required columns + `EXPLICIT` / `CASCADING` / `CONFLICT` / `NEEDS_INPUT` badges.
+  - [x] Per-row `Accept` / `Edit` / `Reject` controls + progress counter (`X/Y reviewed`).
+  - [x] Dedicated tab & canvas toggle for **Do Not Change (Locked Elements)**.
+- [x] Build **Agency Handoff Export** (`PrintBriefView.jsx` printable PDF + Markdown/CSV/JSON download).
 
 ---
 
