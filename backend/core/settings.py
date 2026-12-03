@@ -3,6 +3,7 @@ Pydantic-backed environment settings for EskoForge backend.
 Loads values from backend/.env (if present) with safe defaults.
 """
 
+import json
 from pathlib import Path
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,7 +25,24 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     HOST: str = "127.0.0.1"
     PORT: int = 8000
-    CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    CORS_ORIGINS: str = Field(
+        default="http://localhost:5173,http://127.0.0.1:5173",
+        description="Comma-separated, '*', or JSON list of allowed CORS origins",
+    )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        raw = (self.CORS_ORIGINS or "").strip()
+        if not raw:
+            return ["*"]
+        if raw.startswith("["):
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, list):
+                    return [str(x).strip() for x in parsed if str(x).strip()]
+            except json.JSONDecodeError:
+                pass
+        return [item.strip().strip('"').strip("'") for item in raw.split(",") if item.strip()]
 
     # --- Google Gemini API (google-genai SDK) ---
     GEMINI_API_KEY: str = Field(default="", description="Google AI Studio / Gemini API key")
