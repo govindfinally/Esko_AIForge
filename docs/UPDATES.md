@@ -104,3 +104,11 @@
   - `src/components/ChatDrawer.jsx` & `src/components/PrintBriefView.jsx`
 - **Verified:** `npm install` (80 packages, 0 vulnerabilities) + `vite build` passed in `4.22s`.
 - **Next Action:** Run backend (`uvicorn main:app --reload`) + frontend (`npm run dev`) and perform live Gemini E2E verification on the Berry Crunch sample!
+
+---
+
+## [2026-12-03 10:45 IST] — Update #009: Live Gemini E2E Verified & Judge-Ready `README.md`
+
+- **Verified Live Gemini Pipeline:** Optimized `vision_mapper.py` (`1400px` JPEG + lean schema) and verified full E2E Berry Crunch run (`7.62s` vision, `10.50s` brief compile -> 8 rows, 5 questions, 8 locked elements, 3 hidden UK layers filtered; `4.43s` live Q&A patch; `4.78s` follow-up chat).
+- **Updated `README.md`:** Polished with Mermaid architecture diagram, capabilities, exact 2-terminal setup, pytest instructions, and clean repo map.
+- **Updated `CHECKLIST.md`:** Marked live Gemini E2E verification and `README.md` polish complete.

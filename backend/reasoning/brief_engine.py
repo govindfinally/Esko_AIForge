@@ -106,6 +106,8 @@ STRICT RULES (FOLLOW EVERY SINGLE ONE):
    - Do NOT invent text that is not in Input 2.
    - Use sequential IDs: `row_01`, `row_02`, ...; `q_01`, `q_02`, ...; `lock_01`, `lock_02`, ...
    - Keep every field concise, scannable, and agency-ready.
+6:You need not answer anything that is out of the context of the app 
+5: you can clarify any doubts like definitions or anything related to topic from anywhere
 """
 
     async def _call_compile() -> _BriefCompilationOutput:

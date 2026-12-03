@@ -29,7 +29,7 @@
 - [x] Build **Vision Mapper** (`backend/ingestion/vision_mapper.py`) — Gemini Call #1.
 - [x] Build **Domino Graph & Deterministic Validators** (`backend/reasoning/domino_graph.py`) — verified: caught `8 × 85` math conflict & `Honey 1% vs 9%` Excel clash.
 - [x] Build **Brief Compiler** (`backend/reasoning/brief_engine.py`) + **Live Patcher & Chat** (`backend/reasoning/live_patcher.py`) + **Session Store** + **Exporters** + **FastAPI `main.py`** (REST + SSE).
-- [ ] **Live Gemini E2E Verification:** Add `GEMINI_API_KEY` to `backend/.env` and run `POST /api/sessions/sample` end-to-end.
+- [x] **Live Gemini E2E Verification:** Verified `gemini_vision_mapper` (`7.62s`), `gemini_brief_compiler` (`10.50s`), `gemini_live_patch` (`4.43s`), and `gemini_followup_chat` (`4.78s`) against live Gemini API on Berry Crunch sample.
 
 ---
 
@@ -57,7 +57,7 @@
 
 ## Phase 5: Final Submission Package (Day 3 Afternoon — Submit Before Dec 3, 11:59 PM IST)
 - [ ] Write `docs/ARCHITECTURE.md` (short problem/approach explanation + Mermaid/visual flow diagram + AI models & tech stack summary).
-- [ ] Polish root `README.md` with 2-command local setup instructions for judges.
+- [x] Polish root `README.md` with 2-command local setup instructions for judges.
 - [ ] Script & record **< 2 minute demo video** (`docs/DEMO_SCRIPT.md` — target `1:45` duration, crisp voiceover/captions, real Berry Crunch files).
 - [ ] Clean git history, verify `.gitignore` (no leaked API keys!), push to GitHub / package source zip.
 - [ ] Submit on HackerEarth well before **11:59 PM IST on Dec 3, 2026**!

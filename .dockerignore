@@ -1,0 +1,14 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+**/__pycache__
+*.pyc
+.env
+backend/.env
+*.env.local
+frontend
+logs
+data/sessions
+ai_logs
+docs
