@@ -101,7 +101,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
+    <div className="print-root flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
       <TopBar
         session={session}
         loading={loading}

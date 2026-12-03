@@ -26,9 +26,19 @@
 
 /* Print / Agency PDF Export styling */
 @media print {
-  body {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
     background: #ffffff !important;
     color: #0f172a !important;
+  }
+  .print-root {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #ffffff !important;
   }
   .no-print {
     display: none !important;

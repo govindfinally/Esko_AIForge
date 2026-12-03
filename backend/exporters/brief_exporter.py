@@ -75,4 +75,32 @@ def export_csv(state: SessionState) -> str:
                 r.review_decision,
             ]
         )
+
+    if state.locked_elements:
+        writer.writerow([])
+        writer.writerow(
+            [
+                "DO NOT CHANGE (LOCKED ELEMENTS)",
+                "Current value on artwork",
+                "Instruction",
+                "Location on artwork",
+                "Reason locked",
+                "Guardrail",
+                "Change Type",
+                "Review Decision",
+            ]
+        )
+        for lock in state.locked_elements:
+            writer.writerow(
+                [
+                    lock.element,
+                    lock.element,
+                    "DO NOT CHANGE",
+                    lock.panel,
+                    lock.reason_locked,
+                    "Locked Guardrail",
+                    "LOCKED",
+                    "DO_NOT_CHANGE",
+                ]
+            )
     return buf.getvalue()

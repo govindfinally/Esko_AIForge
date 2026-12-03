@@ -88,3 +88,5 @@ def test_session_stats_and_exporters_exclude_rejected_rows() -> None:
     csv_out = export_csv(state)
     assert "600g" in csv_out
     assert "Rejected Demo Row" not in csv_out
+    assert "DO NOT CHANGE (LOCKED ELEMENTS)" in csv_out
+    assert "Dancing Fish Logo" in csv_out

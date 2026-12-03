@@ -40,16 +40,18 @@ export default function PrintBriefView({ session }) {
         </tbody>
       </table>
 
-      <h2 className="mt-5 text-sm font-bold uppercase tracking-wider text-slate-700">
-        2. Elements the Designer MUST NOT Change
-      </h2>
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
-        {session.locked_elements.map((l) => (
-          <li key={l.id}>
-            <strong>{l.element}</strong> ({l.panel}): {l.reason_locked}
-          </li>
-        ))}
-      </ul>
+      <div className="mt-5 break-inside-avoid">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700">
+          2. Elements the Designer MUST NOT Change ({session.locked_elements.length})
+        </h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
+          {session.locked_elements.map((l) => (
+            <li key={l.id} className="break-inside-avoid">
+              <strong>{l.element}</strong> ({l.panel}): {l.reason_locked}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
